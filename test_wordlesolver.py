@@ -53,6 +53,20 @@ class WordleSolverTests(unittest.TestCase):
         self.assertIn("favor", result.stdout.splitlines())
         self.assertIn("friar", result.stdout.splitlines())
 
+    def test_word_list_loads_when_script_is_symlinked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            link = os.path.join(tmp, "wordlesolver.py")
+            os.symlink(SCRIPT, link)
+            result = subprocess.run(
+                [sys.executable, link, "fa", "bqwetl", "f___r"],
+                cwd=tmp,
+                capture_output=True,
+                text=True,
+            )
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("favor", result.stdout.splitlines())
+        self.assertIn("friar", result.stdout.splitlines())
+
     def test_yellow_letter_excludes_that_position(self):
         result = run_solver(["fa", "bqwetl", "f___r", "a:2"])
         self.assertEqual(result.returncode, 0)

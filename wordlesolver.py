@@ -25,7 +25,7 @@ if len(sys.argv) not in (4, 5):
     usage()
     sys.exit(1)
 
-dictionary_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "words.txt")
+dictionary_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), "words.txt")
 dictionary = open(dictionary_path, "r")
 words = dictionary.readlines()
 print("Loaded " + str(len(words)) + " words from dictionary.")
